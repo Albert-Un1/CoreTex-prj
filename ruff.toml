@@ -1,0 +1,5 @@
+[lint]
+select = ["E", "W", "F", "I", "N", "B", "SIM", "UP", "ARG", "PL", "C901", "ERA", "RET", "DTZ"]
+
+[lint.per-file-ignores]
+"tests/**" = ["PLR2004"]
