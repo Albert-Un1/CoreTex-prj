@@ -48,11 +48,15 @@ class SerialTelemetryAdapter:
 
     def handle_line(self, line: str) -> None:
         try:
-            reading = self._processor.to_reading(line)
-            if reading is not None:
+            readings = self._processor.to_readings(line)
+        except ValueError as error:
+            logger.warning("Malformed %r: %s", line, error)
+            return
+        for reading in readings:
+            try:
                 self._telemetry.receive(reading)
-        except (ValueError, UnknownDeviceError) as error:
-            logger.warning("Rejected %r: %s", line, error)
+            except (ValueError, UnknownDeviceError) as error:
+                logger.warning("Rejected %s=%s: %s", reading.type, reading.value, error)
 
 #outbound adapter - listens to device
 class SerialConnectionAdapter(DeviceConnectionPort):

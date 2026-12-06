@@ -1,10 +1,17 @@
 import cmd
 from collections.abc import Callable
 
-from coretex.core.domain import Reading, UnknownDeviceError
+from coretex.core.domain import Quantity, Reading, UnknownDeviceError
+
 from coretex.core.ports import DevicePort
 from coretex.core.services import TelemetryListener
 
+
+UNITS = {
+    Quantity.TEMPERATURE: "°C",
+    Quantity.WIND_SPEED: "m/s",
+    Quantity.WIND_DIRECTION: "°",
+}
 
 #Observer - concrete listener (world) (mb create interface in service.py)
 class ConsoleListener(TelemetryListener):
@@ -13,7 +20,11 @@ class ConsoleListener(TelemetryListener):
 
     def on_reading(self, reading: Reading) -> None:
         if self.enabled:
-            print(f"{reading.timestamp:%H:%M:%S} | {reading.device_id} | {reading.type} = {reading.value}")
+            unit = UNITS.get(reading.type, "")
+            print(
+                f"{reading.timestamp:%H:%M:%S} | {reading.device_id} | "
+                f"{reading.type:<15} = {reading.value:7.2f} {unit}"
+            )
 
 
 #inbound adapter - cli

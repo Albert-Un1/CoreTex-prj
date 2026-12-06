@@ -5,7 +5,7 @@ import logging
 from coretex.adapters.console import ConsoleListener, CoreTexShell
 from coretex.adapters.memory_repository import InMemoryRepository
 from coretex.adapters.serial_port import SerialConnectionAdapter, available_ports
-from coretex.core.factory import TemperatureSensorCreator
+from coretex.core.factory import TemperatureSensorCreator, WindScoutStationCreator
 from coretex.core.services import DeviceService, StorageListener, TelemetryService
 
 
@@ -16,7 +16,8 @@ def main() -> None:
     repository = InMemoryRepository()
     telemetry = TelemetryService(repository)
     connection = SerialConnectionAdapter(telemetry)
-    devices = DeviceService(repository, connection, [TemperatureSensorCreator()])
+    creators = [TemperatureSensorCreator(), WindScoutStationCreator()]
+    devices = DeviceService(repository, connection, creators)
 
     #observers
     display = ConsoleListener()

@@ -1,6 +1,6 @@
 from abc import ABC, abstractmethod
 
-from coretex.core.domain import Device, TemperatureSensor
+from coretex.core.domain import Device, TemperatureSensor, WindScoutStation
 
 
 #Creator
@@ -27,3 +27,13 @@ class TemperatureSensorCreator(DeviceCreator):
 
     def create_device(self, device_id: str, name: str, room: str, address: str) -> Device:
         return TemperatureSensor(device_id, name, room, address)
+
+#ConcreteCreator
+class WindScoutStationCreator(DeviceCreator):
+    def device_type(self) -> str:
+        return WindScoutStation.TYPE
+
+    def create_device(
+        self, device_id: str, name: str, room: str, address: str
+    ) -> Device:
+        return WindScoutStation(device_id, name, room, address)
